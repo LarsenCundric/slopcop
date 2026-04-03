@@ -1,0 +1,39 @@
+{
+  "name": "slopcop",
+  "version": "1.0.2",
+  "description": "Protect yourself from slopsquatting — AI-hallucinated malicious packages on npm and PyPI",
+  "type": "module",
+  "bin": {
+    "slopcop": "./src/cli.js"
+  },
+  "keywords": [
+    "security",
+    "slopsquatting",
+    "typosquatting",
+    "supply-chain",
+    "npm",
+    "pypi",
+    "ai",
+    "hallucination",
+    "malware",
+    "cli"
+  ],
+  "author": "Larsen Cundric",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LarsenCundric/slopcop.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "cli-table3": "^0.6.5"
+  }
+}
