@@ -4,7 +4,7 @@ import { scorePackage, scorePackages } from "./scorer.js";
 import { renderHeader, renderResult, renderInstallPrompt, renderScanTable } from "./display.js";
 import chalk from "chalk";
 import { createInterface } from "readline";
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -59,14 +59,10 @@ async function handleInstall() {
     }
 
     // Run the actual install
-    const cmd =
-      registry === "npm"
-        ? `npm install ${pkg}`
-        : `pip install ${pkg}`;
-
-    console.log(chalk.gray(`  Running: ${cmd}\n`));
+    const installer = registry === "npm" ? "npm" : "pip";
+    console.log(chalk.gray(`  Running: ${installer} install ${pkg}\n`));
     try {
-      execSync(cmd, { stdio: "inherit" });
+      execFileSync(installer, ["install", pkg], { stdio: "inherit" });
     } catch {
       console.log(chalk.red(`\n  Install failed.\n`));
     }
